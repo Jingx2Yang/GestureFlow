@@ -1,7 +1,7 @@
 {
   "verified": true,
   "source": "original_ipn_hand_320x240_frames",
-  "frames_root": "/home/scc/pb23061267/GestureFlow/data/raw/frames",
+  "frames_root": "GestureFlow/GestureFlow_Training/data/raw/frames",
   "train_videos": 148,
   "test_videos": 52,
   "videos": {
