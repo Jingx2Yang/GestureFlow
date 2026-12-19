@@ -3,7 +3,7 @@ import argparse, subprocess, sys, tarfile
 from pathlib import Path
 
 def main():
- p=argparse.ArgumentParser(); p.add_argument('--data',default='data'); p.add_argument('--split',default='runs/gf_next/split.json'); p.add_argument('--out',default='runs/gf_v2'); p.add_argument('--v1',default='runs/gf_next'); p.add_argument('--model',default='assets/hand_landmarker.task'); p.add_argument('--deploy',default='GestureFlow_V2_deploy.zip'); p.add_argument('--epochs',type=int,default=15); p.add_argument('--batch',type=int,default=256); p.add_argument('--hidden',type=int,default=64); p.add_argument('--patience',type=int,default=5); p.add_argument('--device',default='auto'); a=p.parse_args()
+ p=argparse.ArgumentParser(); p.add_argument('--data',default='data'); p.add_argument('--split',default='data/split.json'); p.add_argument('--out',default='runs/gf_v2'); p.add_argument('--v1',default='runs/gf_next'); p.add_argument('--model',default='assets/hand_landmarker.task'); p.add_argument('--deploy',default='GestureFlow_V2_deploy.zip'); p.add_argument('--epochs',type=int,default=15); p.add_argument('--batch',type=int,default=256); p.add_argument('--hidden',type=int,default=64); p.add_argument('--patience',type=int,default=5); p.add_argument('--device',default='auto'); a=p.parse_args()
  if not Path(a.split).is_file(): p.error('Existing V1 split.json is required. Do not regenerate it.')
  if not Path(a.model).is_file(): p.error('Existing MediaPipe asset is required.')
  base=['--data',a.data,'--split',a.split,'--out',a.out,'--batch',str(a.batch),'--device',a.device]
