@@ -1,2 +1,99 @@
-# GestureFlow
-Real-time hand gesture recognition and touchless computer interaction based on deep learning.
+## GestureFlow：基于摄像头的实时手势操控
+
+本项目采用 IPN Hand 原版数据集，通过 MediaPipe 手部关键点检测与自主训练的因果时序分类网络，实现鼠标移动、滚动、左右键点击、缩放、截图及握拳方向切换。
+
+### 功能与手势映射
+
+GestureFlow 支持通过单手动态手势完成以下计算机操控功能。
+
+| 功能 | 对应手势 | 操作方式 |
+| :--- | :--- | :--- |
+| 鼠标移动 | 单指指向 | 伸出食指，移动手部以控制鼠标光标 |
+| 鼠标左键 | 单指点击 | 食指快速弯曲并恢复 |
+| 鼠标右键 | 双指点击 | 食指与中指同时快速弯曲并恢复 |
+| 向上滚动 | 双指指向 | 食指与中指并拢，向上移动 |
+| 向下滚动 | 双指指向 | 食指与中指并拢，向下移动 |
+| 页面放大 | 张开手指 | 增大拇指与食指、中指之间的距离 |
+| 页面缩小 | 收拢手指 | 减小拇指与食指、中指之间的距离 |
+| 屏幕截图 | 连续张手两次 | 在 3 秒内完成两次收拢、张开手掌的动作 |
+| 方向切换 | 持续握拳 | 保持握拳约 1.2 秒，切换滚动与缩放方向 |
+
+- 方向锁定机制：系统设置两种操控方向模式
+  - 默认模式：向上滚动、页面放大。
+  - 反向模式：向下滚动、页面缩小。
+
+通过持续握拳切换两种模式，反方向的回位动作不触发操控，从而减少连续滚动和缩放过程中因手势切换或复位产生的误操作。
+
+### 目录
+
+```text
+GestureFlow/
+├── GestureFlow_Training/          # 数据预处理、模型训练与实验评价
+│   ├── assets/                    # MediaPipe 手部关键点提取模型
+│   ├── data/                      # 数据集标注、帧对齐信息及固定数据划分
+│   ├── scripts/                   # 数据预处理与质量分析脚本
+│   ├── gf_next/                   # GRU、TCN 基线及运动特征消融实验
+│   ├── gf_v2/                     # 几何特征、多尺度融合及辅助分类优化
+│   ├── gestureflow/               # Compact-3 专项训练及双模型对照实验
+│   ├── configs/                   # 点击实验的解码器配置
+│   └── requirements-extra.txt     # 训练环境附加依赖
+│
+├── GestureFlow_Runtime/           # Windows 实时手势操控系统
+│   ├── assets/                    # MediaPipe 手部关键点检测模型
+│   ├── deploy/
+│   │   ├── best.pt                # V2-Aux 通用手势识别模型权重
+│   │   ├── click.pt               # Compact-3 点击专项模型权重
+│   │   └── decoder.json           # 部署参数及模型校验信息
+│   ├── gestureflow/               # 实时推理、动作解码及系统操控代码
+│   └── requirements.txt           # Windows 运行依赖
+│
+├── .gitignore                     
+└── README.md                      # 项目介绍、训练与运行说明
+```
+
+### 1. Windows 实时演示
+
+在 Windows 终端进入仓库后执行：
+
+```powershell
+cd GestureFlow_Runtime
+python -m pip install -r requirements.txt
+python -m gestureflow.app --enable-actions
+```
+
+默认进入预览模式，按 E 启用/暂停真实系统操控；Q 或 Esc 退出，D 切换诊断界面，R 重置，5/6/7 切换滚轮灵敏度。握拳保持约 1.2 秒切换滚轮和缩放的方向。仅预览可不传 `--enable-actions`。若摄像头编号不是 0，可通过 `--camera 1` 指定。程序使用 CPU 推理，无需 GPU。
+
+最终权重与演示代码已包含在仓库；不必下载训练中间结果。
+
+### 2. 数据集与预处理
+
+本项目采用原版 IPN Hand 数据集，使用官方 320×240 JPG 帧序列，并完成以下数据预处理：
+
+- 原始标注审计及图像帧时间轴对齐。
+- MediaPipe 手部关键点提取及缺失帧处理。
+- 手部坐标归一化、运动特征与几何特征构建。
+- 按参与者分组划分数据集，并构建固定长度的因果时序样本。
+
+相关代码位于 `GestureFlow_Training/scripts/`，数据标注及固定划分位于 `data/`。
+
+### 3. 模型训练与优化
+
+模型训练在 NVIDIA A100 GPU 环境下完成，主要包括三个阶段：
+
+| 阶段 | 代码目录 | 主要工作 |
+| :--- | :--- | :--- |
+| 基础模型比较 | `gf_next/` | GRU 与 TCN 对比、运动特征及消融实验 |
+| 通用模型优化 | `gf_v2/` | 几何特征、多尺度时序融合、辅助分类及事件解码优化 |
+| 点击专项优化 | `gestureflow/` | Compact-3 独立训练及双模型对照实验 |
+
+通用模型优化路径：
+
+GRU-Pose → TCN-Pose → TCN-Motion → V2-Geometry → V2-Multiscale → V2-Aux
+
+最终采用 V2-Aux 作为通用手势识别模型，并引入轻量级 Compact-3 点击专项网络，提高左右键点击事件的识别能力。
+
+### 4. 实验评价与模型部署
+
+点击专项实验比较 V2-Aux 与 V2-Aux + Compact-3 两种方案，在相同的数据划分、时序窗口和事件评价策略下进行对照。
+
+最终系统采用双模型并行推理，结合动作仲裁、事件解码、状态抑制和方向锁定机制，实现实时手势操控。
