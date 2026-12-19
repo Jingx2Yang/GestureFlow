@@ -1,41 +1,16 @@
-"""One exploratory follow-up: original lightweight ClickNet with 3 outputs.
-
-Requires existing gestureflow.experiment_transfer and completed gf_transfer runs.
-No changes to old model, data split, decoder, or previous test results.
-"""
-import argparse,csv,tarfile,time
+import argparse
+import csv
+import time
 from pathlib import Path
-from zipfile import ZipFile,ZIP_DEFLATED
 import numpy as np
 import torch
 from torch import nn
-from gf_v2.core import Bank,load_split,seed_all,write,read,fingerprint
-from .features import FAMILY_MAP,FAMILY_NAMES,WINDOW
-from .models import ClickNet,load_click,load_pipeline
-from .experiment_transfer import (predict,frame_scores,event_scores,objective,save,file_sha256)
+from gf_v2.core import Bank, load_split, seed_all, write, read, fingerprint
+from .features import FAMILY_MAP, FAMILY_NAMES, WINDOW
+from .models import ClickNet, load_click, model_from_ckpt
+from .click_metrics import predict, frame_scores, event_scores, save
 
-NAME='compact_three'
-RUNTIME_FILES=('__init__.py','app.py','features.py','models.py','decoder.py','control.py','engine.py')
-
-def archive_previous(a):
-    src=Path(a.transfer)
-    if not (src/'selection.json').is_file() or not (src/'test_metrics.json').is_file():
-        raise ValueError('Complete transfer experiment before this follow-up')
-    p=Path(a.backup); p.parent.mkdir(parents=True,exist_ok=True)
-    receipt=p.with_suffix(p.suffix+'.sha256')
-    if p.exists():
-        if not receipt.is_file() or receipt.read_text().strip()!=file_sha256(p):
-            raise ValueError('Transfer backup checksum missing or mismatched')
-        print('Verified existing backup:',p,flush=True); return
-    tmp=p.with_suffix(p.suffix+'.tmp')
-    with tarfile.open(tmp,'w:gz') as t:
-        t.add(src,arcname=str(src))
-        deploy=Path('GestureFlow_transfer_deploy.zip')
-        if deploy.exists(): t.add(deploy,arcname=deploy.name)
-    with tarfile.open(tmp,'r:gz') as t:
-        if not t.getmembers(): raise ValueError('Empty backup')
-    tmp.replace(p); receipt.write_text(file_sha256(p),encoding='utf-8')
-    print('Saved transfer backup:',p,flush=True)
+NAME = 'compact_three'
 
 def fit(a,inv,rows,split,device,hidden):
     out=Path(a.out); folder=out/NAME; folder.mkdir(parents=True,exist_ok=True)
@@ -88,107 +63,148 @@ def fit(a,inv,rows,split,device,hidden):
         print(f'{NAME} epoch {epoch}: val family click F1={score:.4f} best={best:.4f} ({best_epoch}) stale={stale}',flush=True)
         if done: break
 
-def evaluate(a,inv,rows,split,device,base,dc):
-    out=Path(a.out); transfer=Path(a.transfer)
-    prev_sel=read(transfer/'selection.json')
-    if prev_sel['split_sha256']!=fingerprint(a.split): raise ValueError('Previous split mismatch')
-    old=prev_sel['best']
-    net,ck=load_click(out/NAME/'best.pt',device)
-    if ck['split_sha256']!=prev_sel['split_sha256']: raise ValueError('Compact split mismatch')
-    combined={}
-    for sp in ('val','test'):
-        previous=read(transfer/(sp+'_metrics.json'))
-        if old not in previous or NAME in previous: raise ValueError('Previous metrics invalid')
-        bank=Bank(a.data,inv,rows,split[sp],'geometry',device,3)
-        pp=predict(base,bank,a.batch); qq=predict(net,bank,a.batch)
-        frame=frame_scores(bank.y.cpu().numpy(),qq); event=event_scores(bank,pp,qq,a,inv,dc)
-        row=dict(frame=frame,event=event,objective=objective(event),parameters=sum(x.numel() for x in net.parameters()))
-        combined[sp]=dict(previous,**{NAME:row})
-        print(sp,NAME,'event F1',round(event['click_macro_f1'],4),'FP/min',round(event['false_per_min'],3),flush=True)
-        write(out/(sp+'_metrics.json'),combined[sp])
-        if sp=='val':
-            prior=previous[old]
-            accept=row['objective']>prior['objective']+.005 and event['false_per_min']<=prior['event']['false_per_min']+.10
-            winner=NAME if accept else old
-            write(out/'selection.json',dict(best=winner,previous_frozen_winner=old,split_sha256=prev_sel['split_sha256'],
-                 rule='Validation only; compact objective > previous frozen winner+.005 and FP/min <= previous winner+.10',
-                 scores={n:r['objective'] for n,r in combined[sp].items()}))
-            print('FROZEN VALIDATION SELECTION:',winner,flush=True)
-        del bank,pp,qq
-        if device.type=='cuda': torch.cuda.empty_cache()
-    write(out/'metrics.json',dict(selected=winner,results=combined,note='One additional exploratory experiment after viewing previous official test; same split, engine and event metric, reuse already computed comparator metrics. Do not treat as blind test or claim test-independent discovery. No webcam accuracy claim.'))
-    with (out/'comparison.csv').open('w',newline='',encoding='utf-8-sig') as f:
-        w=csv.writer(f); w.writerow(['split','model','parameters','accuracy','frame_macro_f1','frame_click_f1','event_click_f1','left_event_f1','right_event_f1','G01_recall','G02_recall','pointer_f1','false_per_min','median_delay_sec','selected'])
-        for sp,items in combined.items():
-            for n,r in items.items():
-                fm,e=r['frame'],r['event']
-                w.writerow([sp,n,r['parameters'],fm['accuracy'],fm['macro_f1'],fm['click_macro_f1'],e['click_macro_f1'],e['per_class']['LEFT_CLICK']['f1'],e['per_class']['RIGHT_CLICK']['f1'],e['raw_gesture_recall']['G01']['recall'],e['raw_gesture_recall']['G02']['recall'],e['pointer_macro_f1'],e['false_per_min'],e['median_delay_sec'],n==winner])
+
+def evaluate(a, inv, rows, split, device):
+    out = Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
+    sha = fingerprint(a.split)
+    dc = read(a.decoder)
+    if dc['split_sha256'] != sha:
+        raise ValueError('Frozen decoder configuration belongs to a different split')
+    base_path = Path(a.base_checkpoint)
+    click_path = Path(a.compact_checkpoint) if a.compact_checkpoint else out / NAME / 'best.pt'
+    base, bc = model_from_ckpt(base_path, device)
+    net, ck = load_click(click_path, device)
+    if bc['name'] != 'v2_aux' or bc['config']['feature'] != 'geometry' or not bc['config'].get('aux'):
+        raise ValueError('Expected a V2-Aux checkpoint')
+    if (ck.get('experiment') != NAME or ck['name'] != 'click_base'
+            or ck['classes'] != list(FAMILY_NAMES) or ck['hidden'] != 48):
+        raise ValueError('Expected a Compact-3 checkpoint')
+    if bc['split_sha256'] != sha or ck['split_sha256'] != sha:
+        raise ValueError('Checkpoint data split mismatch')
+    base_params = sum(x.numel() for x in base.parameters())
+    compact_params = sum(x.numel() for x in net.parameters())
+    results = {}
+    for sp in ('val', 'test'):
+        bank = Bank(a.data, inv, rows, split[sp], 'geometry', device, 3)
+        p = predict(base, bank, a.batch)
+        # Exact historical mapping used by the single-model comparator.
+        mapped = np.stack([p[:, [0,1,2,5,6,7,8,9,12,13]].sum(1),
+                           p[:,3]+p[:,10], p[:,4]+p[:,11]], axis=1)
+        specialist = predict(net, bank, a.batch)
+        y = bank.y.cpu().numpy()
+        results[sp] = {}
+        for name, q, total_params, click_params in (
+            ('v2_mapped', mapped, base_params, 0),
+            (NAME, specialist, base_params + compact_params, compact_params),
+        ):
+            frame = frame_scores(y, q)
+            event = event_scores(bank, p, q, a, inv, dc)
+            results[sp][name] = dict(frame=frame, event=event, parameters=total_params,
+                                    specialist_parameters=click_params)
+            print(sp, name, 'event F1', round(event['click_macro_f1'], 4),
+                  'FP/min', round(event['false_per_min'], 3), flush=True)
+        write(out / (sp + '_metrics.json'), results[sp])
+        del bank, p, mapped, specialist, y
+        if device.type == 'cuda':
+            torch.cuda.empty_cache()
+    # The deployed architecture is predetermined. Do not select using test results.
+    write(out / 'metrics.json', dict(results=results,
+        note='Historical offline replay, same split, generalist and action policy. The official test had previously been inspected. Compact-3 was fixed for deployment; this comparison is not a fresh model selection or a webcam accuracy measurement. parameters counts all loaded recognition-model weights.'))
+    with (out / 'comparison.csv').open('w', newline='', encoding='utf-8-sig') as f:
+        w = csv.writer(f)
+        w.writerow(['split','model','total_parameters','specialist_parameters','accuracy',
+            'frame_macro_f1','frame_click_f1','event_click_f1','event_micro_f1',
+            'event_precision','event_recall','left_event_f1','right_event_f1',
+            'pointer_f1','false_per_min','median_delay_sec','tp','fp','fn'])
+        for sp, items in results.items():
+            for name, r in items.items():
+                fm, e = r['frame'], r['event']
+                micro = e['micro']
+                w.writerow([sp,name,r['parameters'],r['specialist_parameters'],fm['accuracy'],
+                    fm['macro_f1'],fm['click_macro_f1'],e['click_macro_f1'],micro['f1'],
+                    micro['precision'],micro['recall'],e['per_class']['LEFT_CLICK']['f1'],
+                    e['per_class']['RIGHT_CLICK']['f1'],e['pointer_macro_f1'],
+                    e['false_per_min'],e['median_delay_sec'],micro['tp'],micro['fp'],micro['fn']])
+    # New manifest corresponds to these exact checkpoints. Never overwrite the released demo.
+    write(out / 'deploy_decoder.json', dict(
+        best=NAME, specialist='click_base', base_model='v2_aux',
+        base_config=dc['base_config'], config=dc['config'],
+        split_sha256=sha, base_sha256=fingerprint(base_path),
+        specialist_sha256=fingerprint(click_path),
+        selection_rule='validation_frame_click_f1'))
+    plot(a, results)
+    print('Saved matched comparison:', out, flush=True)
+
+
+def plot(a, results):
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
-    names=list(combined['val']); xx=np.arange(len(names)); fig,axs=plt.subplots(1,2,figsize=(12,4))
-    for i,sp in enumerate(('val','test')):
-        axs[0].bar(xx+(i-.5)*.34,[combined[sp][n]['event']['click_macro_f1'] for n in names],.34,label=sp)
-        axs[1].bar(xx+(i-.5)*.34,[combined[sp][n]['event']['false_per_min'] for n in names],.34,label=sp)
-    for ax,label in zip(axs,('Click event macro-F1','False clicks / labeled minute')):
-        ax.set_xticks(xx,names,rotation=23); ax.legend(); ax.set_ylabel(label)
-    axs[0].set_ylim(0,1); fig.tight_layout(); fig.savefig(out/'comparison.png',dpi=180); plt.close(fig)
-    h=read(out/NAME/'history.json'); fig,ax=plt.subplots(figsize=(7,4))
-    ax.plot([i['epoch'] for i in h],[i['val_click_macro_f1'] for i in h],marker='o'); ax.set(xlabel='Epoch',ylabel='Validation family click F1',ylim=(0,1))
-    fig.tight_layout(); fig.savefig(out/'learning_curve.png',dpi=180); plt.close(fig)
-    return winner
+    out = Path(a.out)
+    names = ['v2_mapped', NAME]
+    labels = ['V2-Aux', 'V2-Aux + Compact-3']
+    xx = np.arange(2)
+    fig, axs = plt.subplots(1, 2, figsize=(10, 4))
+    for i, sp in enumerate(('val', 'test')):
+        axs[0].bar(xx+(i-.5)*.34, [results[sp][n]['event']['click_macro_f1'] for n in names], .34, label=sp)
+        axs[1].bar(xx+(i-.5)*.34, [results[sp][n]['event']['false_per_min'] for n in names], .34, label=sp)
+    for ax, label in zip(axs, ('Click event macro-F1', 'False clicks / labeled minute')):
+        ax.set_xticks(xx, labels, rotation=12)
+        ax.legend()
+        ax.set_ylabel(label)
+    axs[0].set_ylim(0, 1)
+    fig.tight_layout()
+    fig.savefig(out / 'comparison.png', dpi=180)
+    plt.close(fig)
+    history = out / NAME / 'history.json'
+    if history.is_file() and not a.compact_checkpoint:
+        h = read(history)
+        fig, ax = plt.subplots(figsize=(7, 4))
+        ax.plot([i['epoch'] for i in h], [i['val_click_macro_f1'] for i in h], marker='o')
+        ax.set(xlabel='Epoch', ylabel='Validation family click F1', ylim=(0,1))
+        fig.tight_layout()
+        fig.savefig(out / 'learning_curve.png', dpi=180)
+        plt.close(fig)
 
-def export(a,winner,dc,base_path,old_path):
-    out=Path(a.out); transfer=Path(a.transfer)
-    if winner==NAME: ckpath=out/NAME/'best.pt'; specialist='click_base'
-    elif winner=='previous_five': ckpath=old_path; specialist=dc['specialist']
-    elif winner=='v2_mapped': ckpath=None; specialist=None
-    elif winner in ('scratch_three','transfer_three'): ckpath=transfer/winner/'best.pt'; specialist='v2_three'
-    else: raise ValueError(f'Unknown winner {winner}')
-    new=dict(dc,best=winner,specialist=specialist,specialist_sha256=fingerprint(ckpath) if ckpath else None)
-    write(out/'deploy_decoder.json',new)
-    zpath=Path(a.deploy); tmp=zpath.with_suffix('.zip.tmp')
-    with ZipFile(tmp,'w',ZIP_DEFLATED) as z:
-        for n in RUNTIME_FILES: z.write(Path(__file__).parent/n,'gestureflow/'+n)
-        z.write(base_path,'deploy/best.pt'); z.write(out/'deploy_decoder.json','deploy/decoder.json')
-        if ckpath: z.write(ckpath,'deploy/click.pt')
-        z.write(a.model,'assets/hand_landmarker.task')
-        z.writestr('README_GestureFlow.md','Run on Windows: python -m gestureflow.app --enable-actions\nE start/pause; D diagnostics; Q quit; 5/6/7 scroll.\nUses validation-frozen checkpoint. Fist 1.2s, screenshot window 3s.\n')
-        z.writestr('requirements.txt','numpy\nmediapipe\nopencv-contrib-python\npyautogui\nPillow\ntorch\n')
-    with ZipFile(tmp) as z:
-        if z.testzip(): raise ValueError('Corrupt deployment archive')
-    tmp.replace(zpath)
-    archive=out/'experiment_results.tar.gz'; temp=archive.with_suffix('.tmp')
-    with tarfile.open(temp,'w:gz') as t:
-        for p in (out/'metrics.json',out/'selection.json',out/'comparison.csv',out/'comparison.png',out/'learning_curve.png',out/'val_metrics.json',out/'test_metrics.json',out/NAME/'history.json',out/NAME/'val_frame_metrics.json'):
-            t.add(p,arcname=str(p.relative_to(out)))
-        t.add(a.split,arcname='split.json')
-    temp.replace(archive)
-    print('Finished. Deployment:',zpath,'Results:',archive,flush=True)
 
 def main():
-    p=argparse.ArgumentParser()
-    p.add_argument('--data',default='data'); p.add_argument('--split',default='runs/gf_next/split.json')
-    p.add_argument('--v2',default='runs/gf_v2'); p.add_argument('--previous',default='runs/gf_v3'); p.add_argument('--transfer',default='runs/gf_transfer')
-    p.add_argument('--out',default='runs/gf_compact'); p.add_argument('--backup',default='backups/GestureFlow_transfer_before_compact.tar.gz')
-    p.add_argument('--deploy',default='GestureFlow_compact_deploy.zip'); p.add_argument('--model',default='assets/hand_landmarker.task')
-    p.add_argument('--epochs',type=int,default=50); p.add_argument('--patience',type=int,default=10); p.add_argument('--batch',type=int,default=256)
-    p.add_argument('--lr',type=float,default=.001); p.add_argument('--seed',type=int,default=42); p.add_argument('--device',default='auto'); a=p.parse_args()
-    if min(a.epochs,a.patience,a.batch)<=0 or a.lr<=0: p.error('Invalid settings')
-    if Path(a.out).resolve() in {Path(x).resolve() for x in ('runs/gf_next','runs/gf_final',a.previous,a.transfer,a.v2)}: p.error('Use a new output directory')
-    archive_previous(a)
-    torch.set_num_threads(2); device=torch.device(('cuda' if torch.cuda.is_available() else 'cpu') if a.device=='auto' else a.device)
-    dcpath=Path(a.previous)/'selection.json'; dc=read(dcpath)
-    base_path=Path(a.v2)/dc['base_model']/'best.pt'; old_path=Path(a.previous)/dc['specialist']/'best.pt'
-    if dc['split_sha256']!=fingerprint(a.split) or not Path(a.model).exists(): raise ValueError('Split or MediaPipe model mismatch')
-    base,old,dc=load_pipeline(base_path,dcpath,old_path,device)
-    if old is None or dc['specialist']!='click_base' or old.head.out_features!=5: raise ValueError('Expected previous click_base five-class checkpoint')
-    old_ck=torch.load(old_path,map_location='cpu',weights_only=True); hidden=old_ck['hidden']
-    del old
-    inv,rows,split=load_split(a.split,a.data)
-    print('Compact experiment:',device,'original specialist hidden:',hidden,flush=True)
-    fit(a,inv,rows,split,device,hidden)
-    if device.type=='cuda': torch.cuda.empty_cache()
-    winner=evaluate(a,inv,rows,split,device,base,dc)
-    export(a,winner,dc,base_path,old_path)
-if __name__=='__main__': main()
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--stage', choices=['train','evaluate','all'], default='all')
+    p.add_argument('--data', default='data')
+    p.add_argument('--split', default='data/split.json')
+    p.add_argument('--base-checkpoint', default='runs/gf_v2/v2_aux/best.pt')
+    p.add_argument('--compact-checkpoint', help='Use an existing Compact-3 checkpoint for evaluate only')
+    p.add_argument('--decoder', default='configs/click_decoder.json')
+    p.add_argument('--out', default='runs/gf_compact_repro')
+    p.add_argument('--epochs', type=int, default=50)
+    p.add_argument('--patience', type=int, default=10)
+    p.add_argument('--batch', type=int, default=256)
+    p.add_argument('--lr', type=float, default=.001)
+    p.add_argument('--seed', type=int, default=42)
+    p.add_argument('--device', default='auto')
+    a = p.parse_args()
+    if min(a.epochs,a.patience,a.batch) <= 0 or a.lr <= 0:
+        p.error('Invalid settings')
+    if a.compact_checkpoint and a.stage != 'evaluate':
+        p.error('--compact-checkpoint requires --stage evaluate')
+    if Path(a.out).resolve() in {Path(x).resolve() for x in ('runs/gf_next', 'runs/gf_v2', 'runs/gf_compact')}:
+        p.error('Use a separate output directory to preserve the original runs')
+    if a.stage in ('all','evaluate') and not Path(a.base_checkpoint).is_file():
+        p.error('V2-Aux checkpoint not found; train it first or supply --base-checkpoint')
+    if a.stage == 'evaluate' and not Path(a.compact_checkpoint or Path(a.out)/NAME/'best.pt').is_file():
+        p.error('Compact-3 checkpoint not found; train it first or supply --compact-checkpoint')
+    torch.set_num_threads(2)
+    device = torch.device(('cuda' if torch.cuda.is_available() else 'cpu') if a.device == 'auto' else a.device)
+    inv, rows, split = load_split(a.split, a.data)
+    if a.stage in ('train','all'):
+        # Historical Compact-3 has 48 hidden channels and three outputs.
+        fit(a, inv, rows, split, device, hidden=48)
+        if device.type == 'cuda':
+            torch.cuda.empty_cache()
+    if a.stage in ('evaluate','all'):
+        evaluate(a, inv, rows, split, device)
+
+
+if __name__ == '__main__':
+    main()
