@@ -1,0 +1,7 @@
+# Install in your existing dlpy310_cu130 environment, where CUDA PyTorch is already verified.
+# Do NOT pip-install torch again without checking the platform image.
+mediapipe>=0.10.20,<0.11
+opencv-contrib-python>=4.8,<6
+numpy>=1.26,<3
+scikit-learn>=1.3,<2
+matplotlib>=3.7,<4

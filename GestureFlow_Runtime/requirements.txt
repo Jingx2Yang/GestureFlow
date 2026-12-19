@@ -1,0 +1,6 @@
+numpy
+mediapipe
+opencv-contrib-python
+pyautogui
+Pillow
+torch

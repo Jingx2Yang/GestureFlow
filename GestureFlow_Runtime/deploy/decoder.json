@@ -1,0 +1,379 @@
+{
+  "best": "compact_three",
+  "specialist": "click_base",
+  "config": {
+    "threshold": 0.75,
+    "stable": 2,
+    "release": 4,
+    "cooldown": 12,
+    "min_coverage": 0.35,
+    "mode": "direct",
+    "wait": 0
+  },
+  "base_config": {
+    "threshold": 0.5,
+    "stable": 1,
+    "release": 4,
+    "cooldown_frames": 12,
+    "min_coverage": 0.35,
+    "adaptive": false
+  },
+  "base_model": "v2_aux",
+  "base_sha256": "e72d99f54a926cb8ed101c61adc327cf509ee9c9da12c9e33093ee7e0ec80015",
+  "specialist_sha256": "3867c990d853fb945df6b0c1289258b3831014e714a3bd81fb9ef4fe1a268b31",
+  "split_sha256": "29906b4551417adcf1d19b26841f7dd727c2fc92d1d697420f413dc22fb7f59c",
+  "criterion": ".85 click macro F1 + .15 pointer macro F1 - .015 false clicks per labeled minute",
+  "validation_score": 0.49774968711979295,
+  "candidates": {
+    "v2_baseline": {
+      "config": {
+        "mode": "baseline"
+      },
+      "metrics": {
+        "micro": {
+          "tp": 49,
+          "fp": 123,
+          "fn": 35,
+          "precision": 0.28488372093023256,
+          "recall": 0.5833333333333334,
+          "f1": 0.38281250000000006
+        },
+        "click_macro_f1": 0.39582686724314725,
+        "per_class": {
+          "G01": {
+            "tp": 13,
+            "fp": 26,
+            "fn": 15,
+            "precision": 0.3333333333333333,
+            "recall": 0.4642857142857143,
+            "f1": 0.3880597014925373
+          },
+          "G02": {
+            "tp": 13,
+            "fp": 17,
+            "fn": 15,
+            "precision": 0.43333333333333335,
+            "recall": 0.4642857142857143,
+            "f1": 0.4482758620689655
+          },
+          "G08": {
+            "tp": 23,
+            "fp": 80,
+            "fn": 5,
+            "precision": 0.22330097087378642,
+            "recall": 0.8214285714285714,
+            "f1": 0.3511450381679389
+          }
+        },
+        "pointer": {
+          "B0A": {
+            "tp": 7832,
+            "fp": 433,
+            "fn": 2251,
+            "precision": 0.9476104053236539,
+            "recall": 0.7767529505107607,
+            "f1": 0.8537170263788968
+          },
+          "B0B": {
+            "tp": 8173,
+            "fp": 445,
+            "fn": 2087,
+            "precision": 0.9483638895335345,
+            "recall": 0.796588693957115,
+            "f1": 0.8658756224176289
+          }
+        },
+        "pointer_macro_f1": 0.8597963243982629,
+        "false_per_min": 1.9832845126441108,
+        "median_delay_sec": 0.9666666666666667,
+        "ignored_unlabeled_events": 0,
+        "labeled_minutes": 62.01833333333333
+      }
+    },
+    "click_base_direct": {
+      "config": {
+        "threshold": 0.75,
+        "stable": 2,
+        "release": 4,
+        "cooldown": 12,
+        "min_coverage": 0.35,
+        "mode": "direct",
+        "wait": 0
+      },
+      "metrics": {
+        "micro": {
+          "tp": 48,
+          "fp": 77,
+          "fn": 36,
+          "precision": 0.384,
+          "recall": 0.5714285714285714,
+          "f1": 0.45933014354066987
+        },
+        "click_macro_f1": 0.4558260959470637,
+        "per_class": {
+          "G01": {
+            "tp": 10,
+            "fp": 14,
+            "fn": 18,
+            "precision": 0.4166666666666667,
+            "recall": 0.35714285714285715,
+            "f1": 0.3846153846153846
+          },
+          "G02": {
+            "tp": 17,
+            "fp": 19,
+            "fn": 11,
+            "precision": 0.4722222222222222,
+            "recall": 0.6071428571428571,
+            "f1": 0.53125
+          },
+          "G08": {
+            "tp": 21,
+            "fp": 44,
+            "fn": 7,
+            "precision": 0.3230769230769231,
+            "recall": 0.75,
+            "f1": 0.4516129032258065
+          }
+        },
+        "pointer": {
+          "B0A": {
+            "tp": 7827,
+            "fp": 427,
+            "fn": 2256,
+            "precision": 0.948267506663436,
+            "recall": 0.7762570663493008,
+            "f1": 0.8536838086928069
+          },
+          "B0B": {
+            "tp": 8159,
+            "fp": 440,
+            "fn": 2101,
+            "precision": 0.9488312594487731,
+            "recall": 0.7952241715399611,
+            "f1": 0.865263269526486
+          }
+        },
+        "pointer_macro_f1": 0.8594735391096464,
+        "false_per_min": 1.2415683534438742,
+        "median_delay_sec": 0.8333333333333334,
+        "ignored_unlabeled_events": 0,
+        "labeled_minutes": 62.01833333333333
+      }
+    },
+    "click_base_delayed": {
+      "config": {
+        "threshold": 0.75,
+        "stable": 2,
+        "release": 4,
+        "cooldown": 12,
+        "min_coverage": 0.35,
+        "mode": "delayed",
+        "wait": 12
+      },
+      "metrics": {
+        "micro": {
+          "tp": 36,
+          "fp": 82,
+          "fn": 48,
+          "precision": 0.3050847457627119,
+          "recall": 0.42857142857142855,
+          "f1": 0.3564356435643565
+        },
+        "click_macro_f1": 0.35934191310697344,
+        "per_class": {
+          "G01": {
+            "tp": 9,
+            "fp": 18,
+            "fn": 19,
+            "precision": 0.3333333333333333,
+            "recall": 0.32142857142857145,
+            "f1": 0.32727272727272727
+          },
+          "G02": {
+            "tp": 14,
+            "fp": 22,
+            "fn": 14,
+            "precision": 0.3888888888888889,
+            "recall": 0.5,
+            "f1": 0.43750000000000006
+          },
+          "G08": {
+            "tp": 13,
+            "fp": 42,
+            "fn": 15,
+            "precision": 0.23636363636363636,
+            "recall": 0.4642857142857143,
+            "f1": 0.3132530120481928
+          }
+        },
+        "pointer": {
+          "B0A": {
+            "tp": 7792,
+            "fp": 400,
+            "fn": 2291,
+            "precision": 0.951171875,
+            "recall": 0.7727858772190817,
+            "f1": 0.8527496580027359
+          },
+          "B0B": {
+            "tp": 8070,
+            "fp": 413,
+            "fn": 2190,
+            "precision": 0.9513143934928681,
+            "recall": 0.7865497076023392,
+            "f1": 0.8611214853545324
+          }
+        },
+        "pointer_macro_f1": 0.8569355716786342,
+        "false_per_min": 1.3221896750960738,
+        "median_delay_sec": 0.9333333333333333,
+        "ignored_unlabeled_events": 0,
+        "labeled_minutes": 62.01833333333333
+      }
+    },
+    "click_local_direct": {
+      "config": {
+        "threshold": 0.6,
+        "stable": 2,
+        "release": 4,
+        "cooldown": 12,
+        "min_coverage": 0.35,
+        "mode": "direct",
+        "wait": 0
+      },
+      "metrics": {
+        "micro": {
+          "tp": 45,
+          "fp": 116,
+          "fn": 39,
+          "precision": 0.2795031055900621,
+          "recall": 0.5357142857142857,
+          "f1": 0.36734693877551017
+        },
+        "click_macro_f1": 0.36569071760599847,
+        "per_class": {
+          "G01": {
+            "tp": 11,
+            "fp": 40,
+            "fn": 17,
+            "precision": 0.21568627450980393,
+            "recall": 0.39285714285714285,
+            "f1": 0.27848101265822783
+          },
+          "G02": {
+            "tp": 16,
+            "fp": 37,
+            "fn": 12,
+            "precision": 0.3018867924528302,
+            "recall": 0.5714285714285714,
+            "f1": 0.3950617283950617
+          },
+          "G08": {
+            "tp": 18,
+            "fp": 39,
+            "fn": 10,
+            "precision": 0.3157894736842105,
+            "recall": 0.6428571428571429,
+            "f1": 0.4235294117647059
+          }
+        },
+        "pointer": {
+          "B0A": {
+            "tp": 7813,
+            "fp": 428,
+            "fn": 2270,
+            "precision": 0.9480645552724184,
+            "recall": 0.7748685906972131,
+            "f1": 0.8527614058065924
+          },
+          "B0B": {
+            "tp": 8147,
+            "fp": 442,
+            "fn": 2113,
+            "precision": 0.9485388287344277,
+            "recall": 0.7940545808966861,
+            "f1": 0.8644490423895167
+          }
+        },
+        "pointer_macro_f1": 0.8586052240980546,
+        "false_per_min": 1.8704146623310312,
+        "median_delay_sec": 0.6666666666666666,
+        "ignored_unlabeled_events": 0,
+        "labeled_minutes": 62.01833333333333
+      }
+    },
+    "click_local_delayed": {
+      "config": {
+        "threshold": 0.75,
+        "stable": 2,
+        "release": 4,
+        "cooldown": 12,
+        "min_coverage": 0.35,
+        "mode": "delayed",
+        "wait": 12
+      },
+      "metrics": {
+        "micro": {
+          "tp": 37,
+          "fp": 87,
+          "fn": 47,
+          "precision": 0.29838709677419356,
+          "recall": 0.44047619047619047,
+          "f1": 0.3557692307692308
+        },
+        "click_macro_f1": 0.35214754151321315,
+        "per_class": {
+          "G01": {
+            "tp": 10,
+            "fp": 26,
+            "fn": 18,
+            "precision": 0.2777777777777778,
+            "recall": 0.35714285714285715,
+            "f1": 0.31250000000000006
+          },
+          "G02": {
+            "tp": 11,
+            "fp": 28,
+            "fn": 17,
+            "precision": 0.28205128205128205,
+            "recall": 0.39285714285714285,
+            "f1": 0.32835820895522383
+          },
+          "G08": {
+            "tp": 16,
+            "fp": 33,
+            "fn": 12,
+            "precision": 0.32653061224489793,
+            "recall": 0.5714285714285714,
+            "f1": 0.41558441558441556
+          }
+        },
+        "pointer": {
+          "B0A": {
+            "tp": 7730,
+            "fp": 415,
+            "fn": 2353,
+            "precision": 0.949048496009822,
+            "recall": 0.766636913616979,
+            "f1": 0.8481457098968619
+          },
+          "B0B": {
+            "tp": 8027,
+            "fp": 415,
+            "fn": 2233,
+            "precision": 0.9508410329305852,
+            "recall": 0.7823586744639376,
+            "f1": 0.8584108651481124
+          }
+        },
+        "pointer_macro_f1": 0.8532782875224871,
+        "false_per_min": 1.4028109967482734,
+        "median_delay_sec": 0.8,
+        "ignored_unlabeled_events": 0,
+        "labeled_minutes": 62.01833333333333
+      }
+    }
+  },
+  "selection_rule": "validation_frame_click_f1"
+}

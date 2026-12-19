@@ -1,0 +1,164 @@
+{
+  "source": "Original IPN Hand (not HandS)",
+  "video_count": 200,
+  "train_videos": 148,
+  "test_videos": 52,
+  "segments": 5649,
+  "classes": {
+    "B0A": 1010,
+    "B0B": 1007,
+    "D0X": 1431,
+    "G01": 200,
+    "G02": 200,
+    "G03": 200,
+    "G04": 201,
+    "G05": 200,
+    "G06": 200,
+    "G07": 200,
+    "G08": 200,
+    "G09": 200,
+    "G10": 200,
+    "G11": 200
+  },
+  "frame_count_mismatches": [
+    {
+      "video": "1CM1_1_R_#217",
+      "split_file_frames": 3855,
+      "opencv_header_frames": 3987,
+      "delta": 132
+    },
+    {
+      "video": "1CM1_1_R_#218",
+      "split_file_frames": 3656,
+      "opencv_header_frames": 3784,
+      "delta": 128
+    },
+    {
+      "video": "1CM1_1_R_#219",
+      "split_file_frames": 3922,
+      "opencv_header_frames": 3921,
+      "delta": -1
+    },
+    {
+      "video": "1CM1_1_R_#220",
+      "split_file_frames": 3890,
+      "opencv_header_frames": 3889,
+      "delta": -1
+    },
+    {
+      "video": "1CM1_2_R_#221",
+      "split_file_frames": 3769,
+      "opencv_header_frames": 3796,
+      "delta": 27
+    },
+    {
+      "video": "1CM1_2_R_#222",
+      "split_file_frames": 3651,
+      "opencv_header_frames": 3676,
+      "delta": 25
+    },
+    {
+      "video": "1CM1_2_R_#223",
+      "split_file_frames": 3989,
+      "opencv_header_frames": 4012,
+      "delta": 23
+    },
+    {
+      "video": "1CM1_2_R_#224",
+      "split_file_frames": 3823,
+      "opencv_header_frames": 3843,
+      "delta": 20
+    },
+    {
+      "video": "1CM1_3_R_#225",
+      "split_file_frames": 4261,
+      "opencv_header_frames": 4260,
+      "delta": -1
+    },
+    {
+      "video": "1CM1_3_R_#227",
+      "split_file_frames": 5038,
+      "opencv_header_frames": 5055,
+      "delta": 17
+    },
+    {
+      "video": "1CM1_3_R_#228",
+      "split_file_frames": 4176,
+      "opencv_header_frames": 4190,
+      "delta": 14
+    },
+    {
+      "video": "1CM1_4_R_#229",
+      "split_file_frames": 3751,
+      "opencv_header_frames": 3807,
+      "delta": 56
+    },
+    {
+      "video": "1CM1_4_R_#230",
+      "split_file_frames": 3684,
+      "opencv_header_frames": 3739,
+      "delta": 55
+    },
+    {
+      "video": "1CM1_4_R_#231",
+      "split_file_frames": 3747,
+      "opencv_header_frames": 3802,
+      "delta": 55
+    },
+    {
+      "video": "1CM1_4_R_#232",
+      "split_file_frames": 3858,
+      "opencv_header_frames": 3913,
+      "delta": 55
+    },
+    {
+      "video": "1CM42_11_R_#207",
+      "split_file_frames": 3682,
+      "opencv_header_frames": 3688,
+      "delta": 6
+    },
+    {
+      "video": "1CM42_13_R_#141",
+      "split_file_frames": 3687,
+      "opencv_header_frames": 3696,
+      "delta": 9
+    },
+    {
+      "video": "1CM42_3_R_#193",
+      "split_file_frames": 4088,
+      "opencv_header_frames": 4087,
+      "delta": -1
+    },
+    {
+      "video": "1CM42_3_R_#195",
+      "split_file_frames": 4188,
+      "opencv_header_frames": 4234,
+      "delta": 46
+    },
+    {
+      "video": "1CM42_4_R_#185",
+      "split_file_frames": 3637,
+      "opencv_header_frames": 3636,
+      "delta": -1
+    },
+    {
+      "video": "1CM42_4_R_#186",
+      "split_file_frames": 3614,
+      "opencv_header_frames": 3613,
+      "delta": -1
+    },
+    {
+      "video": "1CM42_4_R_#187",
+      "split_file_frames": 3771,
+      "opencv_header_frames": 3770,
+      "delta": -1
+    },
+    {
+      "video": "1CM42_4_R_#188",
+      "split_file_frames": 3650,
+      "opencv_header_frames": 3649,
+      "delta": -1
+    }
+  ],
+  "frame_alignment_verified": false
+}

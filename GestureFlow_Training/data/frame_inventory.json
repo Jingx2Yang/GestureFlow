@@ -1,0 +1,810 @@
+{
+  "verified": true,
+  "source": "original_ipn_hand_320x240_frames",
+  "frames_root": "/home/scc/pb23061267/GestureFlow/data/raw/frames",
+  "train_videos": 148,
+  "test_videos": 52,
+  "videos": {
+    "1CM1_1_R_#217": {
+      "folder": "frames/1CM1_1_R_#217",
+      "frames": 3854
+    },
+    "1CM1_1_R_#218": {
+      "folder": "frames/1CM1_1_R_#218",
+      "frames": 3655
+    },
+    "1CM1_1_R_#219": {
+      "folder": "frames/1CM1_1_R_#219",
+      "frames": 3921
+    },
+    "1CM1_1_R_#220": {
+      "folder": "frames/1CM1_1_R_#220",
+      "frames": 3889
+    },
+    "1CM1_2_R_#221": {
+      "folder": "frames/1CM1_2_R_#221",
+      "frames": 3768
+    },
+    "1CM1_2_R_#222": {
+      "folder": "frames/1CM1_2_R_#222",
+      "frames": 3650
+    },
+    "1CM1_2_R_#223": {
+      "folder": "frames/1CM1_2_R_#223",
+      "frames": 3988
+    },
+    "1CM1_2_R_#224": {
+      "folder": "frames/1CM1_2_R_#224",
+      "frames": 3822
+    },
+    "1CM1_3_R_#225": {
+      "folder": "frames/1CM1_3_R_#225",
+      "frames": 4260
+    },
+    "1CM1_3_R_#226": {
+      "folder": "frames/1CM1_3_R_#226",
+      "frames": 4795
+    },
+    "1CM1_3_R_#227": {
+      "folder": "frames/1CM1_3_R_#227",
+      "frames": 5038
+    },
+    "1CM1_3_R_#228": {
+      "folder": "frames/1CM1_3_R_#228",
+      "frames": 4176
+    },
+    "1CM1_4_R_#229": {
+      "folder": "frames/1CM1_4_R_#229",
+      "frames": 3751
+    },
+    "1CM1_4_R_#230": {
+      "folder": "frames/1CM1_4_R_#230",
+      "frames": 3684
+    },
+    "1CM1_4_R_#231": {
+      "folder": "frames/1CM1_4_R_#231",
+      "frames": 3747
+    },
+    "1CM1_4_R_#232": {
+      "folder": "frames/1CM1_4_R_#232",
+      "frames": 3858
+    },
+    "1CM42_11_R_#205": {
+      "folder": "frames/1CM42_11_R_#205",
+      "frames": 3686
+    },
+    "1CM42_11_R_#206": {
+      "folder": "frames/1CM42_11_R_#206",
+      "frames": 4682
+    },
+    "1CM42_11_R_#207": {
+      "folder": "frames/1CM42_11_R_#207",
+      "frames": 3682
+    },
+    "1CM42_11_R_#208": {
+      "folder": "frames/1CM42_11_R_#208",
+      "frames": 3664
+    },
+    "1CM42_12_R_#157": {
+      "folder": "frames/1CM42_12_R_#157",
+      "frames": 4287
+    },
+    "1CM42_12_R_#158": {
+      "folder": "frames/1CM42_12_R_#158",
+      "frames": 4476
+    },
+    "1CM42_12_R_#159": {
+      "folder": "frames/1CM42_12_R_#159",
+      "frames": 4383
+    },
+    "1CM42_12_R_#160": {
+      "folder": "frames/1CM42_12_R_#160",
+      "frames": 4434
+    },
+    "1CM42_13_R_#141": {
+      "folder": "frames/1CM42_13_R_#141",
+      "frames": 3687
+    },
+    "1CM42_13_R_#142": {
+      "folder": "frames/1CM42_13_R_#142",
+      "frames": 3747
+    },
+    "1CM42_13_R_#143": {
+      "folder": "frames/1CM42_13_R_#143",
+      "frames": 3786
+    },
+    "1CM42_13_R_#144": {
+      "folder": "frames/1CM42_13_R_#144",
+      "frames": 3859
+    },
+    "1CM42_15_R_#197": {
+      "folder": "frames/1CM42_15_R_#197",
+      "frames": 4124
+    },
+    "1CM42_15_R_#198": {
+      "folder": "frames/1CM42_15_R_#198",
+      "frames": 4465
+    },
+    "1CM42_15_R_#199": {
+      "folder": "frames/1CM42_15_R_#199",
+      "frames": 4243
+    },
+    "1CM42_15_R_#200": {
+      "folder": "frames/1CM42_15_R_#200",
+      "frames": 4583
+    },
+    "1CM42_17_R_#189": {
+      "folder": "frames/1CM42_17_R_#189",
+      "frames": 3616
+    },
+    "1CM42_17_R_#190": {
+      "folder": "frames/1CM42_17_R_#190",
+      "frames": 3601
+    },
+    "1CM42_17_R_#191": {
+      "folder": "frames/1CM42_17_R_#191",
+      "frames": 3608
+    },
+    "1CM42_17_R_#192": {
+      "folder": "frames/1CM42_17_R_#192",
+      "frames": 3613
+    },
+    "1CM42_18_R_#177": {
+      "folder": "frames/1CM42_18_R_#177",
+      "frames": 3675
+    },
+    "1CM42_18_R_#178": {
+      "folder": "frames/1CM42_18_R_#178",
+      "frames": 3665
+    },
+    "1CM42_18_R_#179": {
+      "folder": "frames/1CM42_18_R_#179",
+      "frames": 3686
+    },
+    "1CM42_18_R_#180": {
+      "folder": "frames/1CM42_18_R_#180",
+      "frames": 3618
+    },
+    "1CM42_21_R_#153": {
+      "folder": "frames/1CM42_21_R_#153",
+      "frames": 4188
+    },
+    "1CM42_21_R_#154": {
+      "folder": "frames/1CM42_21_R_#154",
+      "frames": 4543
+    },
+    "1CM42_21_R_#155": {
+      "folder": "frames/1CM42_21_R_#155",
+      "frames": 4709
+    },
+    "1CM42_21_R_#156": {
+      "folder": "frames/1CM42_21_R_#156",
+      "frames": 4241
+    },
+    "1CM42_26_R_#173": {
+      "folder": "frames/1CM42_26_R_#173",
+      "frames": 3836
+    },
+    "1CM42_26_R_#174": {
+      "folder": "frames/1CM42_26_R_#174",
+      "frames": 3655
+    },
+    "1CM42_26_R_#175": {
+      "folder": "frames/1CM42_26_R_#175",
+      "frames": 3811
+    },
+    "1CM42_26_R_#176": {
+      "folder": "frames/1CM42_26_R_#176",
+      "frames": 3743
+    },
+    "1CM42_30_R_#145": {
+      "folder": "frames/1CM42_30_R_#145",
+      "frames": 3760
+    },
+    "1CM42_30_R_#146": {
+      "folder": "frames/1CM42_30_R_#146",
+      "frames": 3754
+    },
+    "1CM42_30_R_#147": {
+      "folder": "frames/1CM42_30_R_#147",
+      "frames": 3691
+    },
+    "1CM42_30_R_#148": {
+      "folder": "frames/1CM42_30_R_#148",
+      "frames": 3672
+    },
+    "1CM42_31_R_#129": {
+      "folder": "frames/1CM42_31_R_#129",
+      "frames": 4043
+    },
+    "1CM42_31_R_#130": {
+      "folder": "frames/1CM42_31_R_#130",
+      "frames": 4465
+    },
+    "1CM42_31_R_#131": {
+      "folder": "frames/1CM42_31_R_#131",
+      "frames": 4226
+    },
+    "1CM42_31_R_#132": {
+      "folder": "frames/1CM42_31_R_#132",
+      "frames": 4412
+    },
+    "1CM42_32_R_#169": {
+      "folder": "frames/1CM42_32_R_#169",
+      "frames": 4765
+    },
+    "1CM42_32_R_#170": {
+      "folder": "frames/1CM42_32_R_#170",
+      "frames": 4543
+    },
+    "1CM42_32_R_#171": {
+      "folder": "frames/1CM42_32_R_#171",
+      "frames": 4242
+    },
+    "1CM42_32_R_#172": {
+      "folder": "frames/1CM42_32_R_#172",
+      "frames": 4511
+    },
+    "1CM42_3_R_#193": {
+      "folder": "frames/1CM42_3_R_#193",
+      "frames": 4087
+    },
+    "1CM42_3_R_#194": {
+      "folder": "frames/1CM42_3_R_#194",
+      "frames": 3976
+    },
+    "1CM42_3_R_#195": {
+      "folder": "frames/1CM42_3_R_#195",
+      "frames": 4188
+    },
+    "1CM42_3_R_#196": {
+      "folder": "frames/1CM42_3_R_#196",
+      "frames": 3927
+    },
+    "1CM42_4_R_#185": {
+      "folder": "frames/1CM42_4_R_#185",
+      "frames": 3636
+    },
+    "1CM42_4_R_#186": {
+      "folder": "frames/1CM42_4_R_#186",
+      "frames": 3613
+    },
+    "1CM42_4_R_#187": {
+      "folder": "frames/1CM42_4_R_#187",
+      "frames": 3770
+    },
+    "1CM42_4_R_#188": {
+      "folder": "frames/1CM42_4_R_#188",
+      "frames": 3649
+    },
+    "1CM42_6_R_#161": {
+      "folder": "frames/1CM42_6_R_#161",
+      "frames": 4077
+    },
+    "1CM42_6_R_#162": {
+      "folder": "frames/1CM42_6_R_#162",
+      "frames": 4026
+    },
+    "1CM42_6_R_#163": {
+      "folder": "frames/1CM42_6_R_#163",
+      "frames": 3866
+    },
+    "1CM42_6_R_#164": {
+      "folder": "frames/1CM42_6_R_#164",
+      "frames": 4444
+    },
+    "1CM42_7_L_#201": {
+      "folder": "frames/1CM42_7_L_#201",
+      "frames": 4291
+    },
+    "1CM42_7_L_#202": {
+      "folder": "frames/1CM42_7_L_#202",
+      "frames": 4014
+    },
+    "1CM42_7_L_#203": {
+      "folder": "frames/1CM42_7_L_#203",
+      "frames": 3882
+    },
+    "1CM42_7_L_#204": {
+      "folder": "frames/1CM42_7_L_#204",
+      "frames": 3846
+    },
+    "1CM42_9_R_#165": {
+      "folder": "frames/1CM42_9_R_#165",
+      "frames": 3988
+    },
+    "1CM42_9_R_#166": {
+      "folder": "frames/1CM42_9_R_#166",
+      "frames": 3710
+    },
+    "1CM42_9_R_#167": {
+      "folder": "frames/1CM42_9_R_#167",
+      "frames": 3792
+    },
+    "1CM42_9_R_#168": {
+      "folder": "frames/1CM42_9_R_#168",
+      "frames": 3988
+    },
+    "1CV12_12_R_#89": {
+      "folder": "frames/1CV12_12_R_#89",
+      "frames": 4395
+    },
+    "1CV12_12_R_#90": {
+      "folder": "frames/1CV12_12_R_#90",
+      "frames": 4723
+    },
+    "1CV12_12_R_#91": {
+      "folder": "frames/1CV12_12_R_#91",
+      "frames": 4465
+    },
+    "1CV12_12_R_#92": {
+      "folder": "frames/1CV12_12_R_#92",
+      "frames": 4772
+    },
+    "1CV12_13_R_#93": {
+      "folder": "frames/1CV12_13_R_#93",
+      "frames": 4523
+    },
+    "1CV12_13_R_#94": {
+      "folder": "frames/1CV12_13_R_#94",
+      "frames": 4596
+    },
+    "1CV12_13_R_#95": {
+      "folder": "frames/1CV12_13_R_#95",
+      "frames": 4066
+    },
+    "1CV12_13_R_#96": {
+      "folder": "frames/1CV12_13_R_#96",
+      "frames": 4556
+    },
+    "1CV12_15_R_#101": {
+      "folder": "frames/1CV12_15_R_#101",
+      "frames": 3623
+    },
+    "1CV12_15_R_#102": {
+      "folder": "frames/1CV12_15_R_#102",
+      "frames": 3743
+    },
+    "1CV12_15_R_#103": {
+      "folder": "frames/1CV12_15_R_#103",
+      "frames": 3634
+    },
+    "1CV12_15_R_#104": {
+      "folder": "frames/1CV12_15_R_#104",
+      "frames": 4047
+    },
+    "1CV12_16_R_#105": {
+      "folder": "frames/1CV12_16_R_#105",
+      "frames": 4211
+    },
+    "1CV12_16_R_#106": {
+      "folder": "frames/1CV12_16_R_#106",
+      "frames": 4014
+    },
+    "1CV12_16_R_#107": {
+      "folder": "frames/1CV12_16_R_#107",
+      "frames": 4476
+    },
+    "1CV12_16_R_#108": {
+      "folder": "frames/1CV12_16_R_#108",
+      "frames": 4649
+    },
+    "1CV12_1_R_#65": {
+      "folder": "frames/1CV12_1_R_#65",
+      "frames": 4206
+    },
+    "1CV12_1_R_#66": {
+      "folder": "frames/1CV12_1_R_#66",
+      "frames": 4150
+    },
+    "1CV12_1_R_#67": {
+      "folder": "frames/1CV12_1_R_#67",
+      "frames": 4121
+    },
+    "1CV12_1_R_#68": {
+      "folder": "frames/1CV12_1_R_#68",
+      "frames": 4242
+    },
+    "1CV12_21_R_#109": {
+      "folder": "frames/1CV12_21_R_#109",
+      "frames": 4776
+    },
+    "1CV12_21_R_#110": {
+      "folder": "frames/1CV12_21_R_#110",
+      "frames": 4491
+    },
+    "1CV12_21_R_#111": {
+      "folder": "frames/1CV12_21_R_#111",
+      "frames": 4684
+    },
+    "1CV12_21_R_#112": {
+      "folder": "frames/1CV12_21_R_#112",
+      "frames": 4853
+    },
+    "1CV12_22_R_#113": {
+      "folder": "frames/1CV12_22_R_#113",
+      "frames": 3760
+    },
+    "1CV12_22_R_#114": {
+      "folder": "frames/1CV12_22_R_#114",
+      "frames": 4055
+    },
+    "1CV12_22_R_#115": {
+      "folder": "frames/1CV12_22_R_#115",
+      "frames": 4445
+    },
+    "1CV12_22_R_#116": {
+      "folder": "frames/1CV12_22_R_#116",
+      "frames": 4048
+    },
+    "1CV12_23_R_#117": {
+      "folder": "frames/1CV12_23_R_#117",
+      "frames": 3657
+    },
+    "1CV12_23_R_#118": {
+      "folder": "frames/1CV12_23_R_#118",
+      "frames": 3721
+    },
+    "1CV12_23_R_#119": {
+      "folder": "frames/1CV12_23_R_#119",
+      "frames": 3748
+    },
+    "1CV12_23_R_#120": {
+      "folder": "frames/1CV12_23_R_#120",
+      "frames": 3748
+    },
+    "1CV12_2_R_#69": {
+      "folder": "frames/1CV12_2_R_#69",
+      "frames": 3950
+    },
+    "1CV12_2_R_#70": {
+      "folder": "frames/1CV12_2_R_#70",
+      "frames": 3856
+    },
+    "1CV12_2_R_#71": {
+      "folder": "frames/1CV12_2_R_#71",
+      "frames": 4011
+    },
+    "1CV12_2_R_#72": {
+      "folder": "frames/1CV12_2_R_#72",
+      "frames": 4029
+    },
+    "1CV12_6_R_#77": {
+      "folder": "frames/1CV12_6_R_#77",
+      "frames": 3641
+    },
+    "1CV12_6_R_#78": {
+      "folder": "frames/1CV12_6_R_#78",
+      "frames": 3931
+    },
+    "1CV12_6_R_#79": {
+      "folder": "frames/1CV12_6_R_#79",
+      "frames": 3827
+    },
+    "1CV12_6_R_#80": {
+      "folder": "frames/1CV12_6_R_#80",
+      "frames": 3905
+    },
+    "1CV12_7_R_#81": {
+      "folder": "frames/1CV12_7_R_#81",
+      "frames": 3673
+    },
+    "1CV12_7_R_#82": {
+      "folder": "frames/1CV12_7_R_#82",
+      "frames": 3637
+    },
+    "1CV12_7_R_#83": {
+      "folder": "frames/1CV12_7_R_#83",
+      "frames": 3690
+    },
+    "1CV12_7_R_#84": {
+      "folder": "frames/1CV12_7_R_#84",
+      "frames": 3931
+    },
+    "1CV12_8_R_#85": {
+      "folder": "frames/1CV12_8_R_#85",
+      "frames": 4146
+    },
+    "1CV12_8_R_#86": {
+      "folder": "frames/1CV12_8_R_#86",
+      "frames": 4624
+    },
+    "1CV12_8_R_#87": {
+      "folder": "frames/1CV12_8_R_#87",
+      "frames": 4510
+    },
+    "1CV12_8_R_#88": {
+      "folder": "frames/1CV12_8_R_#88",
+      "frames": 3856
+    },
+    "4CM11_10_R_#53": {
+      "folder": "frames/4CM11_10_R_#53",
+      "frames": 3677
+    },
+    "4CM11_10_R_#54": {
+      "folder": "frames/4CM11_10_R_#54",
+      "frames": 3729
+    },
+    "4CM11_10_R_#55": {
+      "folder": "frames/4CM11_10_R_#55",
+      "frames": 3713
+    },
+    "4CM11_10_R_#56": {
+      "folder": "frames/4CM11_10_R_#56",
+      "frames": 3695
+    },
+    "4CM11_11_R_#1": {
+      "folder": "frames/4CM11_11_R_#1",
+      "frames": 4484
+    },
+    "4CM11_11_R_#2": {
+      "folder": "frames/4CM11_11_R_#2",
+      "frames": 4709
+    },
+    "4CM11_11_R_#3": {
+      "folder": "frames/4CM11_11_R_#3",
+      "frames": 3664
+    },
+    "4CM11_11_R_#4": {
+      "folder": "frames/4CM11_11_R_#4",
+      "frames": 4366
+    },
+    "4CM11_13_R_#29": {
+      "folder": "frames/4CM11_13_R_#29",
+      "frames": 3841
+    },
+    "4CM11_13_R_#30": {
+      "folder": "frames/4CM11_13_R_#30",
+      "frames": 3953
+    },
+    "4CM11_13_R_#31": {
+      "folder": "frames/4CM11_13_R_#31",
+      "frames": 3945
+    },
+    "4CM11_13_R_#32": {
+      "folder": "frames/4CM11_13_R_#32",
+      "frames": 3881
+    },
+    "4CM11_14_R_#21": {
+      "folder": "frames/4CM11_14_R_#21",
+      "frames": 3732
+    },
+    "4CM11_14_R_#22": {
+      "folder": "frames/4CM11_14_R_#22",
+      "frames": 3736
+    },
+    "4CM11_14_R_#23": {
+      "folder": "frames/4CM11_14_R_#23",
+      "frames": 3747
+    },
+    "4CM11_14_R_#24": {
+      "folder": "frames/4CM11_14_R_#24",
+      "frames": 3723
+    },
+    "4CM11_15_R_#25": {
+      "folder": "frames/4CM11_15_R_#25",
+      "frames": 3722
+    },
+    "4CM11_15_R_#26": {
+      "folder": "frames/4CM11_15_R_#26",
+      "frames": 3937
+    },
+    "4CM11_15_R_#27": {
+      "folder": "frames/4CM11_15_R_#27",
+      "frames": 3892
+    },
+    "4CM11_15_R_#28": {
+      "folder": "frames/4CM11_15_R_#28",
+      "frames": 3966
+    },
+    "4CM11_16_R_#209": {
+      "folder": "frames/4CM11_16_R_#209",
+      "frames": 3680
+    },
+    "4CM11_16_R_#210": {
+      "folder": "frames/4CM11_16_R_#210",
+      "frames": 3659
+    },
+    "4CM11_16_R_#211": {
+      "folder": "frames/4CM11_16_R_#211",
+      "frames": 3757
+    },
+    "4CM11_16_R_#212": {
+      "folder": "frames/4CM11_16_R_#212",
+      "frames": 3667
+    },
+    "4CM11_17_R_#13": {
+      "folder": "frames/4CM11_17_R_#13",
+      "frames": 4905
+    },
+    "4CM11_17_R_#14": {
+      "folder": "frames/4CM11_17_R_#14",
+      "frames": 4552
+    },
+    "4CM11_17_R_#15": {
+      "folder": "frames/4CM11_17_R_#15",
+      "frames": 4492
+    },
+    "4CM11_17_R_#16": {
+      "folder": "frames/4CM11_17_R_#16",
+      "frames": 4762
+    },
+    "4CM11_18_R_#45": {
+      "folder": "frames/4CM11_18_R_#45",
+      "frames": 3664
+    },
+    "4CM11_18_R_#46": {
+      "folder": "frames/4CM11_18_R_#46",
+      "frames": 3739
+    },
+    "4CM11_18_R_#47": {
+      "folder": "frames/4CM11_18_R_#47",
+      "frames": 3691
+    },
+    "4CM11_18_R_#48": {
+      "folder": "frames/4CM11_18_R_#48",
+      "frames": 3697
+    },
+    "4CM11_19_R_#17": {
+      "folder": "frames/4CM11_19_R_#17",
+      "frames": 3823
+    },
+    "4CM11_19_R_#18": {
+      "folder": "frames/4CM11_19_R_#18",
+      "frames": 3756
+    },
+    "4CM11_19_R_#19": {
+      "folder": "frames/4CM11_19_R_#19",
+      "frames": 3684
+    },
+    "4CM11_19_R_#20": {
+      "folder": "frames/4CM11_19_R_#20",
+      "frames": 3718
+    },
+    "4CM11_1_R_#13": {
+      "folder": "frames/4CM11_1_R_#13",
+      "frames": 3969
+    },
+    "4CM11_1_R_#14": {
+      "folder": "frames/4CM11_1_R_#14",
+      "frames": 4046
+    },
+    "4CM11_1_R_#15": {
+      "folder": "frames/4CM11_1_R_#15",
+      "frames": 3935
+    },
+    "4CM11_1_R_#16": {
+      "folder": "frames/4CM11_1_R_#16",
+      "frames": 4209
+    },
+    "4CM11_20_R_#41": {
+      "folder": "frames/4CM11_20_R_#41",
+      "frames": 3746
+    },
+    "4CM11_20_R_#42": {
+      "folder": "frames/4CM11_20_R_#42",
+      "frames": 3743
+    },
+    "4CM11_20_R_#43": {
+      "folder": "frames/4CM11_20_R_#43",
+      "frames": 4005
+    },
+    "4CM11_20_R_#44": {
+      "folder": "frames/4CM11_20_R_#44",
+      "frames": 4120
+    },
+    "4CM11_23_R_#25": {
+      "folder": "frames/4CM11_23_R_#25",
+      "frames": 3719
+    },
+    "4CM11_23_R_#26": {
+      "folder": "frames/4CM11_23_R_#26",
+      "frames": 3699
+    },
+    "4CM11_23_R_#27": {
+      "folder": "frames/4CM11_23_R_#27",
+      "frames": 3661
+    },
+    "4CM11_23_R_#28": {
+      "folder": "frames/4CM11_23_R_#28",
+      "frames": 3755
+    },
+    "4CM11_24_L_#61": {
+      "folder": "frames/4CM11_24_L_#61",
+      "frames": 4026
+    },
+    "4CM11_24_L_#62": {
+      "folder": "frames/4CM11_24_L_#62",
+      "frames": 3751
+    },
+    "4CM11_24_L_#63": {
+      "folder": "frames/4CM11_24_L_#63",
+      "frames": 4000
+    },
+    "4CM11_24_L_#64": {
+      "folder": "frames/4CM11_24_L_#64",
+      "frames": 3920
+    },
+    "4CM11_26_R_#5": {
+      "folder": "frames/4CM11_26_R_#5",
+      "frames": 3789
+    },
+    "4CM11_26_R_#6": {
+      "folder": "frames/4CM11_26_R_#6",
+      "frames": 3863
+    },
+    "4CM11_26_R_#7": {
+      "folder": "frames/4CM11_26_R_#7",
+      "frames": 3798
+    },
+    "4CM11_26_R_#8": {
+      "folder": "frames/4CM11_26_R_#8",
+      "frames": 3965
+    },
+    "4CM11_29_R_#57": {
+      "folder": "frames/4CM11_29_R_#57",
+      "frames": 3975
+    },
+    "4CM11_29_R_#58": {
+      "folder": "frames/4CM11_29_R_#58",
+      "frames": 3916
+    },
+    "4CM11_29_R_#59": {
+      "folder": "frames/4CM11_29_R_#59",
+      "frames": 3853
+    },
+    "4CM11_29_R_#60": {
+      "folder": "frames/4CM11_29_R_#60",
+      "frames": 3897
+    },
+    "4CM11_2_R_#37": {
+      "folder": "frames/4CM11_2_R_#37",
+      "frames": 4047
+    },
+    "4CM11_2_R_#38": {
+      "folder": "frames/4CM11_2_R_#38",
+      "frames": 4081
+    },
+    "4CM11_2_R_#39": {
+      "folder": "frames/4CM11_2_R_#39",
+      "frames": 3969
+    },
+    "4CM11_2_R_#40": {
+      "folder": "frames/4CM11_2_R_#40",
+      "frames": 3924
+    },
+    "4CM11_5_L_#10": {
+      "folder": "frames/4CM11_5_L_#10",
+      "frames": 3765
+    },
+    "4CM11_5_L_#11": {
+      "folder": "frames/4CM11_5_L_#11",
+      "frames": 3706
+    },
+    "4CM11_5_L_#12": {
+      "folder": "frames/4CM11_5_L_#12",
+      "frames": 3724
+    },
+    "4CM11_5_L_#9": {
+      "folder": "frames/4CM11_5_L_#9",
+      "frames": 3712
+    },
+    "4CM11_7_R_#33": {
+      "folder": "frames/4CM11_7_R_#33",
+      "frames": 3780
+    },
+    "4CM11_7_R_#34": {
+      "folder": "frames/4CM11_7_R_#34",
+      "frames": 4199
+    },
+    "4CM11_7_R_#35": {
+      "folder": "frames/4CM11_7_R_#35",
+      "frames": 4151
+    },
+    "4CM11_7_R_#36": {
+      "folder": "frames/4CM11_7_R_#36",
+      "frames": 3994
+    }
+  },
+  "terminal_frame_reconciliation": true
+}

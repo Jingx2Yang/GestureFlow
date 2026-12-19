@@ -1,0 +1,109 @@
+{
+  "source": "original_ipn_hand_320x240_frames",
+  "official_frames": 800505,
+  "available_frames": 800491,
+  "videos": 200,
+  "segments": 5649,
+  "missing_terminal_frames": [
+    {
+      "video": "1CM1_1_R_#217",
+      "official_frames": 3855,
+      "available_frames": 3854,
+      "missing_index": 3855,
+      "affected_segments": []
+    },
+    {
+      "video": "1CM1_1_R_#218",
+      "official_frames": 3656,
+      "available_frames": 3655,
+      "missing_index": 3656,
+      "affected_segments": []
+    },
+    {
+      "video": "1CM1_1_R_#219",
+      "official_frames": 3922,
+      "available_frames": 3921,
+      "missing_index": 3922,
+      "affected_segments": []
+    },
+    {
+      "video": "1CM1_1_R_#220",
+      "official_frames": 3890,
+      "available_frames": 3889,
+      "missing_index": 3890,
+      "affected_segments": []
+    },
+    {
+      "video": "1CM1_2_R_#221",
+      "official_frames": 3769,
+      "available_frames": 3768,
+      "missing_index": 3769,
+      "affected_segments": []
+    },
+    {
+      "video": "1CM1_2_R_#222",
+      "official_frames": 3651,
+      "available_frames": 3650,
+      "missing_index": 3651,
+      "affected_segments": []
+    },
+    {
+      "video": "1CM1_2_R_#223",
+      "official_frames": 3989,
+      "available_frames": 3988,
+      "missing_index": 3989,
+      "affected_segments": []
+    },
+    {
+      "video": "1CM1_2_R_#224",
+      "official_frames": 3823,
+      "available_frames": 3822,
+      "missing_index": 3823,
+      "affected_segments": []
+    },
+    {
+      "video": "1CM1_3_R_#225",
+      "official_frames": 4261,
+      "available_frames": 4260,
+      "missing_index": 4261,
+      "affected_segments": []
+    },
+    {
+      "video": "1CM42_3_R_#193",
+      "official_frames": 4088,
+      "available_frames": 4087,
+      "missing_index": 4088,
+      "affected_segments": []
+    },
+    {
+      "video": "1CM42_4_R_#185",
+      "official_frames": 3637,
+      "available_frames": 3636,
+      "missing_index": 3637,
+      "affected_segments": []
+    },
+    {
+      "video": "1CM42_4_R_#186",
+      "official_frames": 3614,
+      "available_frames": 3613,
+      "missing_index": 3614,
+      "affected_segments": []
+    },
+    {
+      "video": "1CM42_4_R_#187",
+      "official_frames": 3771,
+      "available_frames": 3770,
+      "missing_index": 3771,
+      "affected_segments": []
+    },
+    {
+      "video": "1CM42_4_R_#188",
+      "official_frames": 3650,
+      "available_frames": 3649,
+      "missing_index": 3650,
+      "affected_segments": []
+    }
+  ],
+  "trimmed_segments": 0,
+  "policy": "Keep all existing 1-based frame IDs. Trim only unavailable final frame of a labeled interval, if needed; never drop a segment or fabricate a frame."
+}
