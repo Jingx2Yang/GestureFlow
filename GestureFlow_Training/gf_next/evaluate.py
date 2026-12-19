@@ -16,7 +16,7 @@ def plot_results(out,results):
   fig,ax=plt.subplots(figsize=(7,4)); ax.plot([i['epoch'] for i in hist],[i['loss'] for i in hist]); ax.set(xlabel='Epoch',ylabel='Training loss'); fig.tight_layout(); fig.savefig(out/f'{name}_loss.png',dpi=180); plt.close(fig)
 
 def main():
- p=argparse.ArgumentParser(); p.add_argument('--data',default='data'); p.add_argument('--split',default='runs/gf_next/split.json'); p.add_argument('--out',default='runs/gf_next'); p.add_argument('--stage',choices=['calibrate','test'],required=True); p.add_argument('--batch',type=int,default=256); p.add_argument('--device',default='auto'); p.add_argument('--allow-incomplete',action='store_true',help='For smoke tests or explicitly documented partial comparisons'); a=p.parse_args(); torch.set_num_threads(2)
+ p=argparse.ArgumentParser(); p.add_argument('--data',default='data'); p.add_argument('--split',default='data/split.json'); p.add_argument('--out',default='runs/gf_next'); p.add_argument('--stage',choices=['calibrate','test'],required=True); p.add_argument('--batch',type=int,default=256); p.add_argument('--device',default='auto'); p.add_argument('--allow-incomplete',action='store_true',help='For smoke tests or explicitly documented partial comparisons'); a=p.parse_args(); torch.set_num_threads(2)
  out=Path(a.out); sel=read(out/'selection.json'); sha=fingerprint(a.split)
  if sel['split_sha256']!=sha: raise ValueError('Changed split')
  if len(sel['scores'])!=len(EXPERIMENTS) and not a.allow_incomplete: raise ValueError('Complete all five experiments before calibration/test, or explicitly use --allow-incomplete for a partial comparison')
