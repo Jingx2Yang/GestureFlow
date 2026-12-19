@@ -53,7 +53,7 @@ def metadata(root='data'):
    prev=r['end']
  return inv,rows,splits,fingerprint(man)
 
-def make_split(root='data',out='runs/gf_next/split.json',seed=42,partial=False):
+def make_split(root='data',out='data/split.json',seed=42,partial=False):
  inv,rows,splits,sha=metadata(root); groups=defaultdict(list)
  for v in rows: groups[group_id(v)].append(v)
  for g,vs in groups.items():
