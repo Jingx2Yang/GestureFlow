@@ -30,7 +30,7 @@ def configs():
   yield dict(DEFAULT_DECODER,adaptive=True,threshold=.65,pointer_threshold=.65,click_threshold=th,click_wait=wait,stable=1,release=rel)
 
 def main():
- p=argparse.ArgumentParser(); p.add_argument('--data',default='data'); p.add_argument('--split',default='runs/gf_next/split.json'); p.add_argument('--out',default='runs/gf_v2'); p.add_argument('--stage',choices=['calibrate','test'],required=True); p.add_argument('--batch',type=int,default=256); p.add_argument('--device',default='auto'); p.add_argument('--v1',default='runs/gf_next'); a=p.parse_args(); torch.set_num_threads(2)
+ p=argparse.ArgumentParser(); p.add_argument('--data',default='data'); p.add_argument('--split',default='data/split.json'); p.add_argument('--out',default='runs/gf_v2'); p.add_argument('--stage',choices=['calibrate','test'],required=True); p.add_argument('--batch',type=int,default=256); p.add_argument('--device',default='auto'); p.add_argument('--v1',default='runs/gf_next'); a=p.parse_args(); torch.set_num_threads(2)
  out=Path(a.out); sel=read(out/'selection.json'); sha=fingerprint(a.split)
  if sel['split_sha256']!=sha or {s['name'] for s in sel['scores']}!=set(EXPERIMENTS): raise ValueError('Complete all V2 experiments using the original split first')
  inv,rows,s=load_split(a.split,a.data); device=torch.device(('cuda' if torch.cuda.is_available() else 'cpu') if a.device=='auto' else a.device)
