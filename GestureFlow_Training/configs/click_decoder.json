@@ -1,0 +1,21 @@
+{
+  "base_config": {
+    "threshold": 0.5,
+    "stable": 1,
+    "release": 4,
+    "cooldown_frames": 12,
+    "min_coverage": 0.35,
+    "adaptive": false
+  },
+  "config": {
+    "threshold": 0.75,
+    "stable": 2,
+    "release": 4,
+    "cooldown": 12,
+    "min_coverage": 0.35,
+    "mode": "direct",
+    "wait": 0
+  },
+  "split_sha256": "29906b4551417adcf1d19b26841f7dd727c2fc92d1d697420f413dc22fb7f59c",
+  "provenance": "Frozen historical offline decoder settings reused by the final Compact-3 comparison; derived during earlier exploratory experiments, not a fresh validation search."
+}
